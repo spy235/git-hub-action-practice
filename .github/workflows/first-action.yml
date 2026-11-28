@@ -14,7 +14,8 @@ jobs:
           run: npm ci
         - name: Run test
           run: npm test
-  deploy: 
+  deploy:
+      needs: test # serial execution [test1,test2....] 
       runs-on: ubuntu-latest
       steps:
         - name: Get code

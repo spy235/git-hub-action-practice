@@ -1,5 +1,5 @@
 name: Test Project
-on: push
+on: [push,workflow_dispatch] # multiple triggers
 jobs: 
   test:
       runs-on: ubuntu-latest
@@ -15,7 +15,7 @@ jobs:
         - name: Run test
           run: npm test
   deploy:
-      needs: test # serial execution [test1,test2....] 
+      needs: test # serial execution [test1,test2....] y default parellel
       runs-on: ubuntu-latest
       steps:
         - name: Get code

@@ -1,0 +1,12 @@
+name: pull req
+on:
+  pull_request:
+    types:
+      - opened
+  workflow_dispatch: 
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Op github context
+        run: echo "deploying..."
